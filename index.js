@@ -15,7 +15,7 @@ const headers = {
 };
 
 const authenticate = (req, res, next) => {
-	if (`${req.headers["x-password"]}` === `${PASSWORD}`) {
+	if (PASSWORD && req.headers["x-password"] === PASSWORD) {
 		next();
 	} else {
 		return res.status(401).send({ message: "Unauthorized" });
@@ -74,7 +74,7 @@ app.get("/start/:project", async (req, res) => {
 	);
 
 	if (!response.ok) {
-		res.status(400).send({ message: "Start: API error" });
+		return res.status(400).send({ message: "Start: API error" });
 	}
 
 	res.send({ message: "Toggl started!" });
